@@ -180,7 +180,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
         "y": 180
       },
       "when": {
@@ -191,7 +190,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
         "y": 180
       },
       "when": {
@@ -202,8 +200,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": -90,
-        "y": 90
+        "x": 270
       },
       "when": {
         "facing": "north",
@@ -213,8 +210,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": -90,
-        "y": 90
+        "x": 270
       },
       "when": {
         "facing": "south",
@@ -224,8 +220,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": -90,
-        "y": 90
+        "x": 270
       },
       "when": {
         "facing": "west",
@@ -235,8 +230,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": -90,
-        "y": 90
+        "x": 270
       },
       "when": {
         "facing": "east",
@@ -245,8 +239,7 @@
     },
     {
       "apply": {
-        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90
+        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe"
       },
       "when": {
         "down": "true",
@@ -255,8 +248,7 @@
     },
     {
       "apply": {
-        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90
+        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe"
       },
       "when": {
         "down": "true",
@@ -266,8 +258,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 90,
-        "y": 90
+        "x": 90
       },
       "when": {
         "down": "true",
@@ -277,8 +268,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 90,
-        "y": 90
+        "x": 90
       },
       "when": {
         "down": "true",
@@ -288,8 +278,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 90,
-        "y": 90
+        "x": 90
       },
       "when": {
         "down": "true",
@@ -299,8 +288,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 90,
-        "y": 90
+        "x": 90
       },
       "when": {
         "down": "true",
@@ -310,7 +298,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
         "y": 90
       },
       "when": {
@@ -321,7 +308,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
         "y": 90
       },
       "when": {
@@ -332,7 +318,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 0,
         "y": 90
       },
       "when": {
@@ -343,8 +328,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 180,
-        "y": 90
+        "y": 270
       },
       "when": {
         "east": "true",
@@ -353,8 +337,7 @@
     },
     {
       "apply": {
-        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 0
+        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe"
       },
       "when": {
         "east": "true",
@@ -364,7 +347,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 180
+        "y": 180
       },
       "when": {
         "east": "true",
@@ -374,8 +357,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
-        "y": -90
+        "y": 270
       },
       "when": {
         "facing": "down",
@@ -385,8 +367,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
-        "y": -90
+        "y": 270
       },
       "when": {
         "facing": "up",
@@ -396,8 +377,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
-        "y": -90
+        "y": 270
       },
       "when": {
         "facing": "north",
@@ -407,7 +387,6 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "z": 90,
         "y": 90
       },
       "when": {
@@ -418,7 +397,7 @@
     {
       "apply": {
         "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 180
+        "y": 180
       },
       "when": {
         "facing": "west",
@@ -427,8 +406,7 @@
     },
     {
       "apply": {
-        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe",
-        "x": 0
+        "model": "industrialforegoingsouls:block/soul_network_pipe_side_to_pipe"
       },
       "when": {
         "facing": "east",
