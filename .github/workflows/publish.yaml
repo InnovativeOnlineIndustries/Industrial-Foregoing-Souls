@@ -25,7 +25,7 @@ jobs:
       - name: build
         run: ./gradlew build
       - name: Publish Minecraft Mods Forge
-        uses: Kir-Antipov/mc-publish@v3.3.0
+        uses: Kir-Antipov/mc-publish@v3.3.1
         with:
           curseforge-id: 904394
           modrinth-id: R6YQjhwo
@@ -36,11 +36,12 @@ jobs:
           version-type: beta
           version: ${{ github.ref_name }}
           loaders: neoforge
+          environment: client | server
           game-versions: |
             26.1.2
           java: 25
           name: ""
-          changelog: "https://github.com/InnovativeOnlineIndustries/Industrial-Foregoing-Souls/blob/master/CHANGELOG.md"
+          changelog: "https://github.com/InnovativeOnlineIndustries/Industrial-Foregoing-Souls/blob/26.1/CHANGELOG.md"
           dependencies: |
             titanium | depends
             industrial-foregoing | depends
