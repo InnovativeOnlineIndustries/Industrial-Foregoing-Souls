@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -113,12 +114,12 @@ public class SoulPipeBlock extends BasicTileBlock<SoulPipeBlockEntity> implement
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean isMoving) {
         var newState = this.createState(worldIn, pos, state);
         if (newState != state) {
             worldIn.setBlockAndUpdate(pos, newState);
         }
-        if (!worldIn.isClientSide) {
+        if (!worldIn.isClientSide()) {
             NetworkElement pipe = NetworkManager.get(worldIn).getElement(pos);
 
             if (pipe != null && pipe.getNetwork() != null) {
@@ -164,7 +165,7 @@ public class SoulPipeBlock extends BasicTileBlock<SoulPipeBlockEntity> implement
             var opositteConnected = state.getValue(DIRECTIONS.get(direction.getOpposite())) != PipeState.NO;
             if (random.nextDouble() <= IFSoulsClient.SOUL_PIPES_PARTICLES) {
                 if (connected && opositteConnected) {
-                    var vector = direction.getNormal();
+                    var vector = direction.getUnitVec3i();
                     var velocity = 12D;
                     var border = 0.34D;
                     var x = 0D;

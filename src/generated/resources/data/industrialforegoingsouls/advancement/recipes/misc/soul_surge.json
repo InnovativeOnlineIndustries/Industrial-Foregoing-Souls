@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoingsouls:soul_surge"
+      "type": "neoforge:registered",
+      "value": "industrialforegoingsouls:soul_surge"
     }
   ],
   "parent": "minecraft:recipes/root",

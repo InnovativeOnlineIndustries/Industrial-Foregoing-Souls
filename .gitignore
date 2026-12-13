@@ -17,6 +17,7 @@ out
 logs
 build
 .gradle
+/src/generated/resources/.cache/
 
 # other
 eclipse

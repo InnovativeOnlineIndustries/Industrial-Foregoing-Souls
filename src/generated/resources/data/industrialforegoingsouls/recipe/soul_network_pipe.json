@@ -1,22 +1,16 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoingsouls:soul_network_pipe"
+      "type": "neoforge:registered",
+      "value": "industrialforegoingsouls:soul_network_pipe"
     }
   ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:plastics"
-    },
-    "D": {
-      "item": "minecraft:echo_shard"
-    },
-    "S": {
-      "tag": "c:stones"
-    }
+    "C": "#c:plastics",
+    "D": "minecraft:echo_shard",
+    "S": "#c:stones"
   },
   "pattern": [
     "SSS",

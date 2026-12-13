@@ -55,13 +55,13 @@ ordering = "NONE"
 side = "BOTH"
 [[dependencies."${mod_id}"]] #optional
 modId = "titanium" #mandatory
-mandatory = true #mandatory
-versionRange = "[4.0.32,)" #mandatory
-ordering = "NONE"
+type = "required"
+versionRange = "[4.0.18,)"
+ordering = "AFTER"
 side = "BOTH"
 [[dependencies."${mod_id}"]] #optional
 modId = "industrialforegoing" #mandatory
-mandatory = true #mandatory
-versionRange = "[1.21-3.6.13,)"
-ordering = "NONE"
+type = "required"
+versionRange = "[26.1.2-3.7,)"
+ordering = "AFTER"
 side = "BOTH"

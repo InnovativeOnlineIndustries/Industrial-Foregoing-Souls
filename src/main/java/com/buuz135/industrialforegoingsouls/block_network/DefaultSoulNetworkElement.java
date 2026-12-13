@@ -8,12 +8,12 @@ import com.hrznstudio.titanium.block_network.element.NetworkElementFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 
 public class DefaultSoulNetworkElement extends NetworkElement {
 
-    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "default_souls");
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "default_souls");
 
     public DefaultSoulNetworkElement(Level level, BlockPos pos) {
         super(level, pos);
@@ -30,12 +30,12 @@ public class DefaultSoulNetworkElement extends NetworkElement {
     }
 
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return ID;
     }
 
     @Override
-    public ResourceLocation getNetworkType() {
+    public Identifier getNetworkType() {
         return SoulNetwork.SOUL_NETWORK;
     }
 
@@ -54,7 +54,7 @@ public class DefaultSoulNetworkElement extends NetworkElement {
 
         @Override
         public NetworkElement createFromNbt(Level level, CompoundTag tag) {
-            BlockPos pos = BlockPos.of(tag.getLong("pos"));
+            BlockPos pos = BlockPos.of(tag.getLongOr("pos", 0));
             DefaultSoulNetworkElement element = new DefaultSoulNetworkElement(level, pos);
             return element;
         }

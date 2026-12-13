@@ -15,19 +15,17 @@ import com.buuz135.industrialforegoingsouls.data.IFSoulsTagProvider;
 import com.hrznstudio.titanium.block_network.NetworkRegistry;
 import com.hrznstudio.titanium.block_network.element.NetworkElementRegistry;
 import com.hrznstudio.titanium.datagenerator.loot.TitaniumLootTableProvider;
-import com.hrznstudio.titanium.datagenerator.model.BlockItemModelGeneratorProvider;
 import com.hrznstudio.titanium.event.handler.EventManager;
 import com.hrznstudio.titanium.module.BlockWithTile;
 import com.hrznstudio.titanium.module.ModuleController;
 import com.hrznstudio.titanium.network.NetworkHandler;
 import com.hrznstudio.titanium.tab.TitaniumTab;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -35,16 +33,14 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 @Mod(IndustrialForegoingSouls.MOD_ID)
 public class IndustrialForegoingSouls extends ModuleController {
 
     public final static String MOD_ID = "industrialforegoingsouls";
     public static NetworkHandler NETWORK = new NetworkHandler(MOD_ID);
-    public static TitaniumTab TAB = new TitaniumTab(ResourceLocation.fromNamespaceAndPath(MOD_ID, "main"));
+    public static TitaniumTab TAB = new TitaniumTab(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
 
     public static BlockWithTile SOUL_LASER_BLOCK = null;
     public static BlockWithTile SOUL_PIPE_BLOCK = null;
@@ -82,18 +78,16 @@ public class IndustrialForegoingSouls extends ModuleController {
 
     @Override
     public void addDataProvider(GatherDataEvent event) {
-        Supplier<List<Block>> blocksToProcess = () -> BuiltInRegistries.BLOCK.stream().toList()
-                .stream()
-                .filter(basicBlock -> Optional.ofNullable(BuiltInRegistries.BLOCK.getKey(basicBlock))
-                        .map(ResourceLocation::getNamespace)
-                        .filter(MOD_ID::equalsIgnoreCase)
-                        .isPresent())
-                .collect(Collectors.toList());
-        event.getGenerator().addProvider(true, new IFSoulsLangProvider(event.getGenerator().getPackOutput(), MOD_ID, "en_us"));
-        event.getGenerator().addProvider(true, new BlockItemModelGeneratorProvider(event.getGenerator(), MOD_ID, blocksToProcess));
-        event.getGenerator().addProvider(true, new TitaniumLootTableProvider(event.getGenerator(), blocksToProcess, event.getLookupProvider()));
-        event.getGenerator().addProvider(true, new IFSoulsRecipeProvider(event.getGenerator(), event.getLookupProvider()));
-        event.getGenerator().addProvider(true, new IFSoulsTagProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), MOD_ID, event.getExistingFileHelper()));
-        event.getGenerator().addProvider(true, new IFSoulsBiomeTagProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), MOD_ID, event.getExistingFileHelper()));
+        var generator = event.getGenerator();
+        var output = generator.getPackOutput();
+        if (event instanceof GatherDataEvent.Client) {
+            generator.addProvider(true, new IFSoulsLangProvider(output, MOD_ID, "en_us"));
+        }
+        Supplier<List<Block>> blocks = () -> List.of(SOUL_LASER_BLOCK.block().get(), SOUL_PIPE_BLOCK.block().get(), SOUL_SURGE_BLOCK.block().get());
+        var lookup = event.getLookupProvider();
+        generator.addProvider(true, new TitaniumLootTableProvider(generator, blocks, lookup));
+        generator.addProvider(true, new IFSoulsRecipeProvider.Runner(output, lookup, event.getResourceManager(PackType.SERVER_DATA)));
+        generator.addProvider(true, new IFSoulsTagProvider(output, lookup, MOD_ID));
+        generator.addProvider(true, new IFSoulsBiomeTagProvider(output, lookup, MOD_ID));
     }
 }

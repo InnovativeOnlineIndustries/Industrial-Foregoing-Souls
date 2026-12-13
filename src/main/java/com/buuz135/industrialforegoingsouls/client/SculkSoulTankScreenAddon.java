@@ -7,10 +7,11 @@ import com.hrznstudio.titanium.client.screen.addon.BasicScreenAddon;
 import com.hrznstudio.titanium.client.screen.asset.IAssetProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -29,12 +30,13 @@ public class SculkSoulTankScreenAddon extends BasicScreenAddon {
     }
 
     @Override
-    public void drawBackgroundLayer(GuiGraphics guiGraphics, Screen screen, IAssetProvider provider, int guiX, int guiY, int mouseX, int mouseY, float partialTicks) {
+    public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Screen screen, IAssetProvider provider, int guiX, int guiY, int mouseX, int mouseY, float partialTicks) {
         var fullAmount = Math.min(1, soulLaserBaseBlockEntity.getSoulAmount() / (double) ConfigSoulLaserBase.SOUL_STORAGE_AMOUNT);
         var currentTime = Minecraft.getInstance().level.getGameTime();
         if (this.lastCheckedForParticle != currentTime) {
-            if (Minecraft.getInstance().level.random.nextDouble() <= fullAmount) {
-                particleList.add(new GuiParticle(Minecraft.getInstance().level.random.nextInt(getXSize() - 14), getYSize() - 17 - Minecraft.getInstance().level.random.nextInt(10), currentTime));
+            var random = Minecraft.getInstance().level.getRandom();
+            if (random.nextDouble() <= fullAmount) {
+                particleList.add(new GuiParticle(random.nextInt(getXSize() - 14), getYSize() - 17 - random.nextInt(10), currentTime));
             }
             this.lastCheckedForParticle = currentTime;
         }
@@ -45,19 +47,20 @@ public class SculkSoulTankScreenAddon extends BasicScreenAddon {
         for (GuiParticle guiParticle : particleList) {
             var particleAge = ((currentTime - guiParticle.age) / (double) ageTick);
             var extraY = -((getYSize() - 32) / 10D) * particleAge;
-            guiGraphics.blit(ResourceLocation.withDefaultNamespace("textures/particle/sculk_soul_" + Math.max(0, Math.min(10, (int) particleAge)) + ".png"), this.getPosX() + guiX + guiParticle.x, (int) (this.getPosY() + guiY + guiParticle.y + extraY), 0, 0, 16, 16, 16, 16);
+            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("textures/particle/sculk_soul_" + Math.max(0, Math.min(10, (int) particleAge)) + ".png"), this.getPosX() + guiX + guiParticle.x, (int) (this.getPosY() + guiY + guiParticle.y + extraY), 0, 0, 16, 16, 16, 16);
         }
-        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "textures/gui/soul_tank.png"), this.getPosX() + guiX, (this.getPosY() + guiY), 0, 0, 65, 60, 65, 60);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "textures/gui/soul_tank.png"), this.getPosX() + guiX, this.getPosY() + guiY, 0, 0, 65, 60, 65, 60);
     }
 
     @Override
-    public void drawForegroundLayer(GuiGraphics guiGraphics, Screen screen, IAssetProvider provider, int guiX, int guiY, int mouseX, int mouseY, float partialTicks) {
+    public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics, Screen screen, IAssetProvider provider, int guiX, int guiY, int mouseX, int mouseY, float partialTicks) {
+    }
+
+    @Override
+    public List<Component> getTooltipLines() {
         var fullAmount = Math.min(1, soulLaserBaseBlockEntity.getSoulAmount() / (double) ConfigSoulLaserBase.SOUL_STORAGE_AMOUNT);
-        if (isMouseOver(mouseX - guiX, mouseY - guiY)) {
-            guiGraphics.renderTooltip(Minecraft.getInstance().font, Component.translatable("industrialforegoingsouls.soul_storage").withStyle(ChatFormatting.GOLD)
-                    .append(Component.literal(ChatFormatting.WHITE + (new DecimalFormat("##.##").format(fullAmount * 100)))
-                            .append("%").withStyle(ChatFormatting.YELLOW)), mouseX - guiX, mouseY - guiY);
-        }
+        return List.of(Component.translatable("industrialforegoingsouls.soul_storage").withStyle(ChatFormatting.GOLD)
+                .append(Component.literal(new DecimalFormat("##.##").format(fullAmount * 100) + "%").withStyle(ChatFormatting.WHITE)));
     }
 
     @Override

@@ -4,9 +4,14 @@ import com.buuz135.industrial.utils.IndustrialTags;
 import com.buuz135.industrialforegoingsouls.IndustrialForegoingSouls;
 import com.hrznstudio.titanium.recipe.generator.TitaniumShapedRecipeBuilder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -15,13 +20,12 @@ import java.util.concurrent.CompletableFuture;
 
 
 public class IFSoulsRecipeProvider extends RecipeProvider {
-    public IFSoulsRecipeProvider(DataGenerator generatorIn, CompletableFuture<HolderLookup.Provider> prov) {
-        super(generatorIn.getPackOutput(), prov);
+    private IFSoulsRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+        super(registries, output);
     }
 
     @Override
-    public void buildRecipes(RecipeOutput consumer) {
-        //TitaniumShapedRecipeBuilder.shapedRecipe()
+    public void buildRecipes() {
         TitaniumShapedRecipeBuilder.shapedRecipe(IndustrialForegoingSouls.SOUL_LASER_BLOCK.block().get())
                 .pattern("ABA")
                 .pattern("CDC")
@@ -32,7 +36,7 @@ public class IFSoulsRecipeProvider extends RecipeProvider {
                 .define('D', IndustrialTags.Items.MACHINE_FRAME_ADVANCED)
                 .define('G', IndustrialTags.Items.GEAR_DIAMOND)
                 .define('S', Items.SCULK_CATALYST)
-                .save(consumer);
+                .save(output);
         TitaniumShapedRecipeBuilder.shapedRecipe(IndustrialForegoingSouls.SOUL_PIPE_BLOCK.block().get(), 8)
                 .pattern("SSS")
                 .pattern("CDC")
@@ -40,7 +44,7 @@ public class IFSoulsRecipeProvider extends RecipeProvider {
                 .define('C', IndustrialTags.Items.PLASTIC)
                 .define('D', Items.ECHO_SHARD)
                 .define('S', Tags.Items.STONES)
-                .save(consumer);
+                .save(output);
         TitaniumShapedRecipeBuilder.shapedRecipe(IndustrialForegoingSouls.SOUL_SURGE_BLOCK.block().get())
                 .pattern("ABA")
                 .pattern("CBC")
@@ -49,8 +53,29 @@ public class IFSoulsRecipeProvider extends RecipeProvider {
                 .define('A', Tags.Items.STONES)
                 .define('C', Items.ECHO_SHARD)
                 .define('P', Items.PISTON)
-                .save(consumer);
+                .save(output);
 
-        IFSoulsSerializableRecipe.init(consumer);
+        IFSoulsSerializableRecipe.init(output);
+    }
+
+    public static class Runner extends RecipeProvider.Runner {
+        private final ResourceManager resources;
+
+        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ResourceManager resources) {
+            super(output, lookup);
+            this.resources = resources;
+        }
+
+        @Override
+        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+            var staticRegistries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+            TagLoader.loadTagsForExistingRegistries(resources, staticRegistries).forEach(Registry.PendingTags::apply);
+            return new IFSoulsRecipeProvider(registries, output);
+        }
+
+        @Override
+        public String getName() {
+            return "Industrial Foregoing Souls Recipes";
+        }
     }
 }

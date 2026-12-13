@@ -63,9 +63,10 @@ public class SoulSurgeBlockEntity extends NetworkBlockEntity<SoulSurgeBlockEntit
                             --tickingTime;
                         }
                     } else if (level instanceof ServerLevel serverLevel) {
-                        if (serverLevel.random.nextDouble() < ConfigSoulSurge.RANDOM_TICK_ACCELERATION_CHANCE) {
+                        var random = serverLevel.getRandom();
+                        if (random.nextDouble() < ConfigSoulSurge.RANDOM_TICK_ACCELERATION_CHANCE) {
                             for (int i = 0; i < ConfigSoulSurge.BLOCK_ACCELERATION_TICK; i++) {
-                                targetingState.randomTick(serverLevel, pos.relative(state.getValue(RotatableBlock.FACING_ALL).getOpposite()), serverLevel.random);
+                                targetingState.randomTick(serverLevel, pos.relative(state.getValue(RotatableBlock.FACING_ALL).getOpposite()), random);
                             }
                         }
                         --tickingTime;
@@ -76,7 +77,7 @@ public class SoulSurgeBlockEntity extends NetworkBlockEntity<SoulSurgeBlockEntit
                     var box = Shapes.box(0, 0, 0, 1, 1, 1).move(posOffset.getX(), posOffset.getY(), posOffset.getZ());
                     var entities = level.getEntitiesOfClass(LivingEntity.class, box.bounds());
                     for (LivingEntity entity : entities) {
-                        if (!entity.getType().is(SoulTags.Entities.CANT_ACCELERATE)) {
+                        if (!entity.getType().builtInRegistryHolder().is(SoulTags.Entities.CANT_ACCELERATE)) {
                             for (int i = 0; i < ConfigSoulSurge.ENTITIES_ACCELERATION_TICK; i++) {
                                 entity.tick();
                             }

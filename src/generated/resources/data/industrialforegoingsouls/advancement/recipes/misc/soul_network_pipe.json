@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoingsouls:soul_network_pipe"
+      "type": "neoforge:registered",
+      "value": "industrialforegoingsouls:soul_network_pipe"
     }
   ],
   "parent": "minecraft:recipes/root",

@@ -9,7 +9,7 @@ import com.hrznstudio.titanium.block_network.NetworkManager;
 import com.hrznstudio.titanium.block_network.element.NetworkElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,7 +20,7 @@ import java.util.Random;
 
 public class SoulNetwork extends Network {
 
-    public static ResourceLocation SOUL_NETWORK = ResourceLocation.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "soul");
+    public static Identifier SOUL_NETWORK = Identifier.fromNamespaceAndPath(IndustrialForegoingSouls.MOD_ID, "soul");
 
     private int soulAmount;
 
@@ -80,7 +80,7 @@ public class SoulNetwork extends Network {
     }
 
     @Override
-    public ResourceLocation getType() {
+    public Identifier getType() {
         return SOUL_NETWORK;
     }
 
@@ -96,7 +96,7 @@ public class SoulNetwork extends Network {
 
         @Override
         public Network create(CompoundTag tag) {
-            SoulNetwork network = new SoulNetwork(BlockPos.of(tag.getLong("origin")), tag.getString("id"), tag.getInt("soulAmount"));
+            SoulNetwork network = new SoulNetwork(BlockPos.of(tag.getLongOr("origin", 0)), tag.getStringOr("id", ""), tag.getIntOr("soulAmount", 0));
 
             LOGGER.debug("Deserialized matter network {} of type {}", network.getId(), network.getType().toString());
 

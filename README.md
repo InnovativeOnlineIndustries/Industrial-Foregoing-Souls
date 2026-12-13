@@ -24,6 +24,10 @@ You can prevent blocks from being accelerated by adding them to the block tag `i
 
 This mod also adds a way to get more **Echo Shards** as they are used a bunch in the mod.
 
+## Building for Minecraft 26.1.2
+
+Use Java 25 and run `./gradlew build`. Use `./gradlew runData` to regenerate client resources and server data.
+
 ## Default Config
 
 	[IFSoulsMachines.ConfigSoulLaserBase]

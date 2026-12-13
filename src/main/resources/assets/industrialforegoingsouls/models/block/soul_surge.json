@@ -1,6 +1,5 @@
 {
 	"credit": "Made with Blockbench",
-	"render_type": "minecraft:cutout",
 	"textures": {
 		"2": "industrialforegoingsouls:block/soul_surge_animation",
 		"3": "industrialforegoingsouls:block/soul_surge",

@@ -1,25 +1,17 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "industrialforegoingsouls:soul_surge"
+      "type": "neoforge:registered",
+      "value": "industrialforegoingsouls:soul_surge"
     }
   ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:stones"
-    },
-    "B": {
-      "tag": "c:plastics"
-    },
-    "C": {
-      "item": "minecraft:echo_shard"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    }
+    "A": "#c:stones",
+    "B": "#c:plastics",
+    "C": "minecraft:echo_shard",
+    "P": "minecraft:piston"
   },
   "pattern": [
     "ABA",
@@ -27,7 +19,6 @@
     "CPC"
   ],
   "result": {
-    "count": 1,
     "id": "industrialforegoingsouls:soul_surge"
   }
 }

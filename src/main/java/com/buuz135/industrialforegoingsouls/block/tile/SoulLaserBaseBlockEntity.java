@@ -9,7 +9,6 @@ import com.buuz135.industrialforegoingsouls.config.ConfigSoulLaserBase;
 import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.api.IFactory;
 import com.hrznstudio.titanium.api.augment.AugmentTypes;
-import com.hrznstudio.titanium.api.client.IScreenAddon;
 import com.hrznstudio.titanium.client.screen.addon.ProgressBarScreenAddon;
 import com.hrznstudio.titanium.component.energy.EnergyStorageComponent;
 import com.hrznstudio.titanium.component.inventory.SidedInventoryComponent;
@@ -21,7 +20,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,8 +33,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -42,6 +40,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class SoulLaserBaseBlockEntity extends IndustrialMachineTile<SoulLaserBaseBlockEntity> implements ILaserBase<SoulLaserBaseBlockEntity> {
+
+    private static final TagKey<EntityType<?>> WARDENS = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "wardens"));
 
     @Save
     private final ProgressBarComponent<SoulLaserBaseBlockEntity> work;
@@ -57,8 +57,7 @@ public class SoulLaserBaseBlockEntity extends IndustrialMachineTile<SoulLaserBas
         setShowEnergy(false);
         this.addProgressBar(this.work = new ProgressBarComponent<SoulLaserBaseBlockEntity>(74, 24 + 18, 0, ConfigSoulLaserBase.MAX_PROGRESS) {
                     @Override
-                    @OnlyIn(Dist.CLIENT)
-                    public List<IFactory<? extends IScreenAddon>> getScreenAddons() {
+                    public List<IFactory<?>> getScreenAddons() {
                         return Collections.singletonList(() -> new ProgressBarScreenAddon<SoulLaserBaseBlockEntity>(work.getPosX(), work.getPosY(), this) {
                             @Override
                             public List<Component> getTooltipLines() {
@@ -90,7 +89,6 @@ public class SoulLaserBaseBlockEntity extends IndustrialMachineTile<SoulLaserBas
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void initClient() {
         super.initClient();
         this.addGuiAddonFactory(() -> new SculkSoulTankScreenAddon(100, 20, this));
@@ -102,13 +100,14 @@ public class SoulLaserBaseBlockEntity extends IndustrialMachineTile<SoulLaserBas
     }
 
     private void onWork() {
+        if (!(this.level instanceof ServerLevel serverLevel)) return;
         if (!catalyst.getStackInSlot(0).isEmpty() && catalyst.getStackInSlot(0).getItem().equals(ModuleCore.LASER_LENS[11].get()) && this.soulAmount < ConfigSoulLaserBase.SOUL_STORAGE_AMOUNT) {
             VoxelShape box = Shapes.box(-1, 0, -1, 2, 3, 2).move(this.worldPosition.getX(), this.worldPosition.getY() - 1, this.worldPosition.getZ());
-            List<LivingEntity> entities = this.level.getEntitiesOfClass(LivingEntity.class, box.bounds(), entity -> entity.getType().equals(EntityType.WARDEN) || entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c","wardens"))));
+            List<LivingEntity> entities = serverLevel.getEntitiesOfClass(LivingEntity.class, box.bounds(), entity -> entity.getType() == EntityType.WARDEN || entity.getType().builtInRegistryHolder().is(WARDENS));
             if (entities.size() > 0) {
                 LivingEntity first = entities.get(0);
                 if (first.getHealth() > ConfigSoulLaserBase.DAMAGE_PER_OPERATION || ConfigSoulLaserBase.KILL_WARDEN) {
-                    first.hurt(first.damageSources().generic(), ConfigSoulLaserBase.DAMAGE_PER_OPERATION);
+                    first.hurtServer(serverLevel, first.damageSources().generic(), ConfigSoulLaserBase.DAMAGE_PER_OPERATION);
                     this.soulAmount = Math.min(ConfigSoulLaserBase.SOUL_STORAGE_AMOUNT, this.soulAmount + ConfigSoulLaserBase.SOULS_PER_OPERATION);
                     syncObject(this.soulAmount);
                 }
@@ -123,11 +122,12 @@ public class SoulLaserBaseBlockEntity extends IndustrialMachineTile<SoulLaserBas
         super.clientTick(level, pos, state, blockEntity);
         VoxelShape box = Shapes.box(-1, 0, -1, 2, 3, 2).move(this.worldPosition.getX(), this.worldPosition.getY() - 1, this.worldPosition.getZ());
         List<Mob> entities = this.level.getEntitiesOfClass(Mob.class, box.bounds());
+        var random = level.getRandom();
         for (Mob entity : entities) {
             if (entity instanceof Warden warden) {
                 warden.sonicBoomAnimationState.start(warden.tickCount - 43);
-                if (level.random.nextDouble() <= 0.10f) {
-                    level.addParticle(ParticleTypes.SCULK_SOUL, entity.getX() + (level.random.nextDouble() - 0.5), entity.getY() + 1.5, entity.getZ() + (level.random.nextDouble() - 0.5), 0, 0.1d, 0);
+                if (random.nextDouble() <= 0.10f) {
+                    level.addParticle(ParticleTypes.SCULK_SOUL, entity.getX() + (random.nextDouble() - 0.5), entity.getY() + 1.5, entity.getZ() + (random.nextDouble() - 0.5), 0, 0.1d, 0);
                 }
             }
         }

@@ -4,7 +4,6 @@ import com.buuz135.industrial.block.IndustrialBlock;
 import com.buuz135.industrial.module.ModuleResourceProduction;
 import com.buuz135.industrialforegoingsouls.block.tile.SoulLaserBaseBlockEntity;
 import com.buuz135.industrialforegoingsouls.config.ConfigSoulLaserBase;
-import com.hrznstudio.titanium.block_network.INetworkDirectionalConnection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -36,7 +35,7 @@ public class SoulLaserBaseBlock extends IndustrialBlock<SoulLaserBaseBlockEntity
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         var tile = level.getBlockEntity(pos);
         if (tile instanceof SoulLaserBaseBlockEntity laser) {
             return (int) Math.floor(15 * (laser.getSoulAmount() / (double)ConfigSoulLaserBase.SOUL_STORAGE_AMOUNT));
